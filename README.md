@@ -16,7 +16,7 @@ Three results stand, and we report all three as they are.
 2. **A weighted-norm contraction certificate passes, on the linearised model.** With a weight matrix from a Stein equation, and every operation rounded outward, we verify a contraction factor q̃ = 0.8223 in 1,485 dimensions. That gives a bound of **2.867 × 10⁻⁶** on the error of pyscf's DIIS answer, 9.37 times its measured error of 3.0602 × 10⁻⁷. The float inverse-norm estimate it replaces was 36 times the measured error. The certificate's linear-algebra core is proved in Lean 4 with only the standard axioms.
 3. **The verified solve of the same linear model is graded FAIL.** A verified linear solve (Rump's method) encloses the linear model's error at 2.938976300 × 10⁻⁷, which is 4.0 % *below* the measured error. Under the rule fixed before the run, that is a FAIL. The measured error itself rests on a reference solution that pyscf flags as not converged, so the FAIL cannot be settled either way from this record.
 
-A fully nonlinear certificate (Krawczyk interval-Newton test on the orbital equations, with the Jacobian enclosed over a whole box) works on three smaller molecules (H₁₄, H₂O and H₂ at 2.5 Å) and there bounds the *true* error. On Na₆ it has not been achieved: the only run that started used a superseded model (one that dropped the grid points with negative quadrature weight), and its one radius that finished was rejected (test quantity Z = 1.37 × 10¹², a pass needs Z < 1), the run was stopped during the second radius, the third radius was never run, and the run on the corrected model was cancelled while queued. In the float stage of that run, Na₆ shows a nearly degenerate pair of occupied levels (gap 2.45 × 10⁻⁷ Hartree), the structure that defeats the orbital form of the test.
+A fully nonlinear certificate (Krawczyk interval-Newton test on the orbital equations, with the Jacobian enclosed over a whole box) works on three smaller molecules (H₁₄, H₂O and H₂ at 2.5 Å) and there bounds the *true* error. On Na₆ it has not been achieved: the only run that started used a superseded model (one that dropped the grid points with negative quadrature weight), and its one radius that finished was rejected (test quantity Z = 1.37 × 10¹², a pass needs Z < 1); the run was stopped by hand during the second radius (superseded model, memory pressure and a shared queue), the third radius was never run, and the run on the corrected model was cancelled while queued. In the float stage of that run, Na₆ shows a nearly degenerate pair of occupied levels (gap 2.45 × 10⁻⁷ Hartree), the structure that defeats the orbital form of the test.
 
 All bounds are against the exact fixed point of a declared discrete model (basis, quadrature grid and integral tables taken as exact data). They say nothing about the basis-set limit or about real sodium.
 
@@ -114,6 +114,7 @@ If ‖M‖_X ≤ q̃ < 1 in a weighted norm ‖u‖_X = √(uᵀXu), the same co
 | measured error | 3.0602 × 10⁻⁷ |
 | bound / measured | **9.37** |
 | grade (frozen rule: FAIL iff measured > bound·(1 + 10⁻⁷) + 10⁻¹³) | **pass** |
+| the verified solve on the same model, same rule (Section 5.3) | **FAIL** |
 
 Source: `evidence/linear/cert_rows_na6.jsonl` (field `contraction`); summary row in `evidence/linear/scf_summary7.log:11`. The certificate step itself ran between 00:05:23 and 00:06:45 on 2026-12-01 (`na6_linear_run.out:26-27`), so it took at most 82 s of wall time, including start-up.
 
@@ -224,7 +225,7 @@ EXIT 0
 Each application below states what the record supports and what it does not. We have not deployed any of them.
 
 **8.1 A pass/refuse gate for SCF answers in automated pipelines.**
-*Supported:* on the seven-case pilot set the weighted contraction certificate issued on all five cases where DIIS converged, with 0 FAILs against the measured errors, and refused both unconverged runs (Section 5.4). The full strict gate is more conservative: it also refuses H₂ at 2.5 Å (a lower UKS state) and H₁₄ and Na₆ (verified-solve FAIL), so it certifies 2 of the 5 converged cases (H₂O, N₂). It turns "the code says converged" into "the linearised error is below this number, or the gate says no".
+*Supported:* on the seven-case pilot set the weighted contraction certificate (a bound on the linearised error only) issued on all five cases where DIIS converged, with 0 FAILs against the measured errors, and refused both unconverged runs (Section 5.4). The full strict gate is more conservative: it also refuses H₂ at 2.5 Å (a lower UKS state) and H₁₄ and Na₆ (verified-solve FAIL), so it certifies 2 of the 5 converged cases (H₂O, N₂). It turns "the code says converged" into "the linearised error is below this number, or the gate says no".
 *Not supported:* a guarantee on the true error for Na₆-sized systems (linear model only there); use inside the SCF loop (the data step, mostly the finite-difference Jacobian, took 45 minutes on Na₆); any basis other than the small ones tested.
 
 **8.2 Auditing reference values used to grade solvers.**
@@ -237,7 +238,7 @@ Each application below states what the record supports and what it does not. We 
 
 **8.4 Certified stopping rules.**
 *Supported:* in this programme's earlier pilot (ticket 20261121-einstein-52bcf99a, Q-1), a certificate-based stop had 0 of 8 density failures where the energy-change rule failed on 4 of 8 and pyscf's default on 5 of 8. The certificates here are the rigorous counterpart of that local estimate.
-*Not supported:* that pilot's certificate was local and not rigorous, and it was a different molecule set; and the same record discloses that at the density-certified stop the energy of the stopped (mixed) density still missed a 10⁻⁸ Hartree tolerance on 4 of 8 molecules, so a density certificate alone did not certify the energy there (a separate energy certificate at the idempotent density passed 8 of 8). We have not run a rigorous certified stop inside an SCF loop.
+*Not supported:* that pilot's certificate was local and not rigorous, and it was a different molecule set; and the same record discloses that at the density-certified stop the energy of the stopped (mixed) density still missed a 10⁻⁸ Hartree tolerance on 4 of 8 molecules, so a density certificate alone did not certify the energy there (a separate energy certificate at the idempotent density passed 8 of 8; ticket 20261121-einstein-52bcf99a, REPORT, Q-1 row). We have not run a rigorous certified stop inside an SCF loop.
 
 **8.5 Formal verification of numerical chemistry.**
 *Supported:* the Lean core is general: any linear fixed-point error equation with a verified weighted-norm contraction or a Rump-verified solve can reuse these theorems as stated. It is a small, checked base on which a fuller formal certificate could be built.
