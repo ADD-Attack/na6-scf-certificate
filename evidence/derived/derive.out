@@ -7,5 +7,8 @@ Na6 linear dim 54*55/2 = 1485; nonlinear unknowns 54*33+33 = 1815
 Na6 v2 float stage: 33 occupied levels, smallest gap 2.4531e-07 Ha; best Newton max|G| 4.285e-06, last 1.042e-05
 N2 float stage: smallest occupied gap 8.604e-16 Ha, cond 5.875e+15
 H14: |Pd-P*| in [7.070073e-07, 7.167202e-07]; |Pst-P*| in [4.73e-08, 5.71e-08]; measured 7.132796e-07; |Pst-P*| as share of |Pd-P*|: 6.6-8.1 %; gap lower bound 0.1057
+   triangle check: measured |Pd-Pst| must lie in [|Pd-P*|lo - |Pst-P*|hi, |Pd-P*|hi + |Pst-P*|hi] = [6.4992896e-07, 7.7379858e-07]; measured 7.1327959e-07 -> consistent
 H2O: |Pd-P*| in [1.226205e-07, 1.227827e-07]; |Pst-P*| in [4.76e-09, 4.99e-09]; measured 1.202185e-07; |Pst-P*| as share of |Pd-P*|: 3.9-4.1 %; gap lower bound 0.3755
+   triangle check: measured |Pd-Pst| must lie in [|Pd-P*|lo - |Pst-P*|hi, |Pd-P*|hi + |Pst-P*|hi] = [1.1763837e-07, 1.2776476e-07]; measured 1.2021854e-07 -> consistent
 H2_2p5A: |Pd-P*| in [4.151192e-07, 4.151209e-07]; |Pst-P*| in [1.51e-12, 3.17e-12]; measured 4.151223e-07; |Pst-P*| as share of |Pd-P*|: 0.0-0.0 %; gap lower bound 0.0471
+   triangle check: measured |Pd-Pst| must lie in [|Pd-P*|lo - |Pst-P*|hi, |Pd-P*|hi + |Pst-P*|hi] = [4.1511605e-07, 4.1512406e-07]; measured 4.1512235e-07 -> consistent

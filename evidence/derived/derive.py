@@ -29,3 +29,5 @@ for c in ['H14', 'H2O', 'H2_2p5A']:
     a, b = rec['|Pd-P*|_F']; sa, sb2 = rec['|Pst-P*|_F']; m = rec['measured |Pd-Pst|_F (float)']
     print(f"{c}: |Pd-P*| in [{down(a):.7g}, {up(b):.7g}]; |Pst-P*| in [{down(sa,3):.3g}, {up(sb2,3):.3g}]; measured {m:.7g}; "
           f"|Pst-P*| as share of |Pd-P*|: {sa/b*100:.1f}-{sb2/a*100:.1f} %; gap lower bound {down(rec['gap_lower_bound'],4):.4f}")
+    lo, hi = max(a - sb2, 0.0), b + sb2
+    print(f"   triangle check: measured |Pd-Pst| must lie in [|Pd-P*|lo - |Pst-P*|hi, |Pd-P*|hi + |Pst-P*|hi] = [{lo:.7e}, {hi:.7e}]; measured {m:.7e} -> {'consistent' if lo <= m <= hi else 'CONFLICT'}")

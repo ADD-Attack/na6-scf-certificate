@@ -12,7 +12,7 @@ A self-consistent-field (SCF) calculation in density functional theory ends when
 
 Three results stand, and we report all three as they are.
 
-1. **The old certificate refuses.** A contraction certificate in the 2-norm cannot be issued: no damping on the 199-point grid brings the 2-norm of the damped Jacobian below 1.2234 (the minimum, at damping 0.99), while damping brings its spectral radius as low as 0.8056 (at a different damping). The Jacobian is strongly non-normal, so a norm test refuses even though the linearised iteration, suitably damped, contracts asymptotically (whether the nonlinear iteration does is not bounded on Na₆).
+1. **The old certificate refuses.** A contraction certificate in the 2-norm cannot be issued: no damping on the 199-point grid brings the 2-norm of the damped Jacobian below 1.2234 (the minimum, at damping 0.99), while suitable damping brings its spectral radius down to about 0.80 (0.8056 at the best grid point, 0.8026 at the damping 0.802 used below). The Jacobian is strongly non-normal, so a norm test refuses even though the linearised iteration, suitably damped, contracts asymptotically (whether the nonlinear iteration does is not bounded on Na₆).
 2. **A weighted-norm contraction certificate passes, on the linearised model.** With a weight matrix from a Stein equation, and every operation rounded outward, we verify a contraction factor q̃ = 0.8223 in 1,485 dimensions. That gives a bound of **2.867 × 10⁻⁶** on the error of pyscf's DIIS answer, 9.37 times its measured error of 3.0602 × 10⁻⁷. The float inverse-norm estimate it replaces was 36 times the measured error. The certificate's linear-algebra core is proved in Lean 4 with only the standard axioms.
 3. **The verified solve of the same linear model is graded FAIL.** A verified linear solve (Rump's method) encloses the linear model's error at 2.938976300 × 10⁻⁷, which is 4.0 % *below* the measured error. Under the rule fixed before the run, that is a FAIL. The measured error itself rests on a reference solution that pyscf flags as not converged, so the FAIL cannot be settled either way from this record.
 
@@ -89,7 +89,7 @@ The data step (reference run, DIIS run and the 1,485-column Jacobian) took 2,693
 The original certificate looks for a damping α such that the damped Jacobian M_α = (1 − α)J + αI has 2-norm below 1, and then bounds the error by the contraction argument. On Na₆:
 
 - best 2-norm over 199 values of α: **q\* = 1.2234 ≥ 1**, so the certificate **REFUSES**;
-- smallest spectral radius over the same α grid: 0.8056 < 1 (`rho_best`), reached at a different α from the 2-norm minimum (which is at α = 0.99, `damp_best`); at the damping used in Section 5.2 (α = 0.802) the spectral radius is 0.8026 (float value, `cert_rows_na6.jsonl`: `rho`). So suitable damping makes the iteration contract asymptotically;
+- smallest spectral radius over the same 199-point α grid: 0.8056 < 1 (`rho_best`), reached at a different α from the 2-norm minimum (which is at α = 0.99, `damp_best`); at α = 0.802, which is off that grid and is the damping the weighted certificate of Section 5.2 uses, the spectral radius is 0.8026, lower still (float value, `cert_rows_na6.jsonl`: `rho`). So suitable damping makes the iteration contract asymptotically;
 - the undamped spectrum has λ_max = 0.003 and λ_min = −8.08, the "mirror" pattern that makes the plain loop oscillate.
 
 The record of that refusal carries a misleading reason string, which we reproduce as it stands: `"lambda_max=0.003>=1: no damping contracts"` (`q2_frozen_Na6.json`, `cert.reason`). The branch that writes it is `if cls == 'saddle' or q_s >= 1:` (`code/q2_save.py:58`), and its message (`code/q2_save.py:59`) prints λ_max whichever of the two conditions tripped. Here the class is "mirror", not "saddle" (`q2_frozen_Na6.json`: `cls`), λ_max = 0.003 is below 1, and the refusal came from q\* ≥ 1.
@@ -106,9 +106,9 @@ If ‖M‖_X ≤ q̃ < 1 in a weighted norm ‖u‖_X = √(uᵀXu), the same co
 |---|---|
 | damping α | 0.802 |
 | verified contraction factor q̃ | 0.8223394629505937 (used in the bound as 0.822339462950594, rounded up) |
-| Gershgorin lower bound | 0.6762 > 0 |
+| Gershgorin lower bound in the contraction test on Vᵀ(q̃²X − MᵀXM)V | 0.6762 > 0 |
 | orthogonality defect of V | 1.32 × 10⁻¹⁰ |
-| lower bound on λ_min(X) | 1.1106 |
+| lower bound on λ_min(X), from a second Gershgorin test on V_xᵀXV_x (V_x a float eigenbasis of X) divided by 1 + its orthogonality defect (`code/cert_scf.py`, `lmin_spd`; Lean: `lmin_bound`) | 1.1106 |
 | ‖(1 − α) r‖_X | 5.368 × 10⁻⁷ |
 | **error bound** | **2.866923794581 × 10⁻⁶** |
 | measured error | 3.0602 × 10⁻⁷ |
@@ -178,7 +178,7 @@ Three further checks make that zero the SCF answer: the λ intervals are disjoin
 
 Source: `evidence/nonlinear/nk_summary.log`, `evidence/nonlinear/cert_nk_H14.log`, `cert_nk_H2O.log`, `cert_nk_H2_2p5A.log`, `cert_nk_H4-square.log`, `cert_nk_N2_2p2A.log`.
 
-On H₁₄ this settles the earlier question: the contraction bound (1.935 × 10⁻⁶) is proved valid for the true error, and the verified solve's 0.2 % "miss" is undecidable, because the reference that measured it is itself 6.6–8.1 % of the error away from the exact answer. The linear model's error on H₁₄ is within 4.86 × 10⁻⁹ (0.68 %) of the true error. On H₂O the measured "true error" is shown to read about 2 % low, because the reference is 4.76–4.99 × 10⁻⁹ from the exact fixed point (`evidence/derived/derive.out`).
+On H₁₄ this settles the earlier question: the contraction bound (1.935 × 10⁻⁶) is proved valid for the true error, and the verified solve's 0.2 % "miss" is undecidable, because the reference that measured it is itself 6.6–8.1 % of the error away from the exact answer. The linear model's error on H₁₄ is within 4.86 × 10⁻⁹ (0.68 %) of the true error. On H₂O the measured "true error" is shown to read about 2 % low, because the reference is 4.76–4.99 × 10⁻⁹ from the exact fixed point (`evidence/derived/derive.out`). On all three cases the measured value is consistent, by the triangle inequality, with the two enclosures (for H₂ at 2.5 Å it may lie anywhere up to 4.1512406 × 10⁻⁷; measured 4.1512235 × 10⁻⁷; checks in `evidence/derived/derive.out`).
 
 ### 6.3 The state of the Na₆ nonlinear runs
 
