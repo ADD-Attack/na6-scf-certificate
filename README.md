@@ -139,15 +139,17 @@ The two linear certificates use the same model. The contraction bound passes bec
 
 For context, the same two linear certificates on the whole pilot set (`scf_summary7.log`):
 
-| case | DIIS converged | measured error | 2-norm certificate | weighted contraction q̃ / bound (× measured) | verified solve (bound/measured − 1) | final strict |
+| case | DIIS converged | measured error | 2-norm certificate | weighted contraction q̃ / bound (× measured) | verified-solve upper bound (relative difference bound/measured − 1) | final strict |
 |---|---|---|---|---|---|---|
-| H₂O | yes | 1.227e-7 | issued | 0.470 / 4.41e-7 (3.59×) | +1.9e-7 | certify (linear model) |
-| N₂ at 2.2 Å | yes | 2.354e-6 | refused | 0.971 / 2.04e-4 (86.6×) | +4.4e-6 | certify (linear model) |
+| H₂O | yes | 1.226812e-7 | issued | 0.470 / 4.41e-7 (3.59×) | 1.226812e-7 (+1.9e-7) | certify (linear model) |
+| N₂ at 2.2 Å | yes | 2.354483e-6 | refused | 0.971 / 2.04e-4 (86.6×) | 2.354493e-6 (+4.4e-6) | certify (linear model) |
 | H₄ square | no | 2.83 | refused | refused (DIIS unconverged) | refused | refuse |
-| H₂ at 2.5 Å | yes | 4.151e-7 | refused | 0.874 / 5.46e-7 (1.32×) | +3.4e-8 | refuse (UKS second state) |
-| H₁₄ chain | yes | 7.133e-7 | refused | 0.580 / 1.94e-6 (2.71×) | **FAIL** (−2.0e-3) | refuse |
+| H₂ at 2.5 Å | yes | 4.151223e-7 | refused | 0.874 / 5.46e-7 (1.32×) | 4.151224e-7 (+3.4e-8) | refuse (UKS second state) |
+| H₁₄ chain | yes | 7.132796e-7 | refused | 0.580 / 1.94e-6 (2.71×) | 7.118665e-7, **FAIL** (−2.0e-3) | refuse |
 | Li₈ ring | no | 1.21 | refused | refused (DIIS unconverged) | refused | refuse |
-| **Na₆ ring** | yes | 3.060e-7 | **refused** | 0.822 / 2.87e-6 (9.37×) | **FAIL** (−4.0e-2) | **refuse** |
+| **Na₆ ring** | yes | 3.060176e-7 | **refused** | 0.822 / 2.87e-6 (9.37×) | 2.938976e-7, **FAIL** (−4.0e-2) | **refuse** |
+
+On the converged cases the verified solve's upper bound and the measured error differ by between 3.4 × 10⁻⁸ and 4.0 × 10⁻² relative, so the last digits matter: the values above are the stored doubles rounded to 7 digits (`evidence/linear/cert_rows_6cases_phase1.jsonl` for the first six cases, `evidence/linear/cert_rows_na6.jsonl` for Na₆), and the relative differences are those printed in `scf_summary7.log`, computed from the full doubles.
 
 "Certify (linear model)" in the last column means a bound on the linearised error only; it is not a bound on the true SCF error (Section 6 is the only place where true errors are bounded). Norm-certificate refusals go from 6 of 7 to 2 of 7 (the two left are unconverged DIIS runs, refused by rule). Contraction-certificate FAILs: 0. Verified-solve FAILs: 2 (H₁₄, Na₆). Counting those FAILs as refusals, final refusals go from 6 of 7 to 5 of 7.
 
@@ -213,7 +215,7 @@ VERDICT PASS | 10 theorems, std-3 axioms only, no sorry, no error
 EXIT 0
 ```
 
-(`lean/check_lean_cli.log`). Nothing beyond Lean's three standard axioms is used. The checker log does not print a file hash; the sha256 recorded at check time (`lean/lean_sha.txt`) equals the sha256 of the file published here. As a negative control, the same checker rejects a copy with one line of `verified_solve` replaced by `sorry` (`lean/lean_sorry_probe.log`).
+(`lean/check_lean_cli.log`). Nothing beyond Lean's three standard axioms is used. The checker log does not print a file hash; the sha256 recorded at check time (`lean/lean_sha.txt`) equals the sha256 of the file published here. As a negative control, the same strict checker run on a copy with one line of `verified_solve` replaced by `sorry` gives `VERDICT REJECT | sorry at line 240; SCFCert.verified_solve uses non-standard axioms ['sorryAx']` and exit code 1 (`lean/check_lean.log:14-26`). The raw Lean run of that probe (`lean/lean_sorry_probe.log`) itself exits 0, as Lean does for a file containing `sorry`; it shows the `sorry` warning and `sorryAx` among `verified_solve`'s axioms, which is what the checker refuses.
 
 **Not in Lean:** the Krawczyk theorem; the aufbau check; the subspace bound that turns an orbital error into a density-matrix error; the floating-point rounding model; the Python code; and the correspondence between the quantities the Python computes and the hypotheses of the Lean theorems, which was established by reading the code, not by proof. The Lean statements cover the linear-algebra implications only. The Na₆ numbers in Section 5 are produced by Python interval code; the Lean file proves that *if* those numbers satisfy the stated inequalities exactly, the stated conclusions follow.
 
@@ -258,10 +260,10 @@ Each application below states what the record supports and what it does not. We 
 
 The full working record lives in the programme's internal ticket folders (H1 phase 0: 20261121-einstein-52bcf99a; phase 1: 20261130-producer-es-h1-phase1, delivered as its re-dispatch -r2; phase 2: 20261130-producer-es-h1-phase2). Phases 1 and 2 were graded PASS by the programme's independent reviewer against bars frozen before the work. Those bars did not require the Na₆ nonlinear certificate. The phase-2 verdict records the Na₆ linear result as "contraction pass 9.37x, solve FAIL by 4.0% vs unconverged ref, stated", and lists as a non-failing finding "nonlinear Na6/Li8 extras not run (recorded as not run with reason, outside bar 1's relaunch scope)". A PASS on those bars is not a Na₆ nonlinear result. This repository carries the parts the paper relies on:
 
-- `evidence/linear/`: the Na₆ certificate row (`cert_rows_na6.jsonl`), the run log of the Na₆ linear job (`na6_linear_run.out`), the seven-case summary (`scf_summary7.log`) and the Na₆ entry of the original pilot (`q2_frozen_Na6.json`).
+- `evidence/linear/`: the Na₆ certificate row (`cert_rows_na6.jsonl`), the certificate rows of the other six cases (`cert_rows_6cases_phase1.jsonl`), the run log of the Na₆ linear job (`na6_linear_run.out`), the seven-case summary (`scf_summary7.log`) and the Na₆ entry of the original pilot (`q2_frozen_Na6.json`).
 - `evidence/nonlinear/`: the nonlinear summary and per-case logs, the Na₆ float stage and certificate logs, the Na₆ v2 model metadata and the negative-weight count per case.
 - `evidence/derived/`: `derive.py` and its output `derive.out`, which recompute from the files above every ratio, percentage and outward-rounded enclosure quoted in this paper (and the occupied-level gaps of Na₆ and N₂, from `nk_float_Na6-ring.json` and `nk_float_N2_2p2A.json`).
-- `lean/`: `SCFCore.lean`, its sha256, the strict checker's output and the planted-`sorry` negative control.
+- `lean/`: `SCFCore.lean`, its sha256, the strict checker's output on the warm-server build and on the planted-`sorry` probe (`check_lean.log`), its output on the independent command-line build (`check_lean_cli.log`), and the raw Lean output of the probe (`lean_sorry_probe.log`).
 - `code/`: record copies of the scripts that produced these numbers (`q2_save.py`, `cert_scf.py`, `scf_model.py`, `nk_common.py`, `nk_float_case.py`, `cert_nk_case.py`, `ivpbe.py`, `nk_summary.py`). They are copies of record, with the original output paths in them, not a packaged tool. Software used: pyscf 2.15.1, libxc via pyscf, NumPy, SciPy, python-flint 0.9.0 (Arb), mpmath, Lean 4 v4.35.0 with Mathlib.
 - `MANIFEST.sha256`: sha256 of every file here.
 
