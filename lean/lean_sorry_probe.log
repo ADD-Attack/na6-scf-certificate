@@ -1,0 +1,118 @@
+2026-11-30T23:40:14-06:00
+bbcbc2ce83089ce2b437da89b2cd86f23310e8a2372f7bd445c55d6206d5dbb3  SCFCore_sorry_probe.lean
+{
+ "ok": true,
+ "elab_seconds": 5.33,
+ "diagnostics": [
+  {
+   "severity": "warning",
+   "line": 74,
+   "col": 10,
+   "message": "`if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335n\u0335e\u0335g\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332r\u0332i\u0332g\u0332h\u0332t\u0332"
+  },
+  {
+   "severity": "warning",
+   "line": 74,
+   "col": 32,
+   "message": "`if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335n\u0335e\u0335g\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332r\u0332i\u0332g\u0332h\u0332t\u0332"
+  },
+  {
+   "severity": "warning",
+   "line": 84,
+   "col": 28,
+   "message": "`if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332"
+  },
+  {
+   "severity": "warning",
+   "line": 86,
+   "col": 47,
+   "message": "`if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335n\u0335e\u0335g\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332r\u0332i\u0332g\u0332h\u0332t\u0332"
+  },
+  {
+   "severity": "warning",
+   "line": 91,
+   "col": 22,
+   "message": "`if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335p\u0335o\u0335s\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332l\u0332e\u0332f\u0332t\u0332"
+  },
+  {
+   "severity": "warning",
+   "line": 92,
+   "col": 47,
+   "message": "`if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i\u0335f\u0335_\u0335n\u0335e\u0335g\u0335i\u0332t\u0332e\u0332_\u0332e\u0332q\u0332_\u0332r\u0332i\u0332g\u0332h\u0332t\u0332"
+  },
+  {
+   "severity": "warning",
+   "line": 181,
+   "col": 0,
+   "message": "automatically included section variable(s) unused in theorem `SCFCert.cs_psd`:\n  [DecidableEq n]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq n] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`"
+  },
+  {
+   "severity": "warning",
+   "line": 240,
+   "col": 8,
+   "message": "declaration uses `sorry`"
+  },
+  {
+   "severity": "info",
+   "line": 298,
+   "col": 0,
+   "message": "'SCFCert.abs_quad_le' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "severity": "info",
+   "line": 299,
+   "col": 0,
+   "message": "'SCFCert.gersh_quad' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "severity": "info",
+   "line": 300,
+   "col": 0,
+   "message": "'SCFCert.orth_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "severity": "info",
+   "line": 301,
+   "col": 0,
+   "message": "'SCFCert.orth_surj' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "severity": "info",
+   "line": 302,
+   "col": 0,
+   "message": "'SCFCert.lmin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "severity": "info",
+   "line": 303,
+   "col": 0,
+   "message": "'SCFCert.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "severity": "info",
+   "line": 304,
+   "col": 0,
+   "message": "'SCFCert.cs_psd' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "severity": "info",
+   "line": 305,
+   "col": 0,
+   "message": "'SCFCert.tri_psd' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "severity": "info",
+   "line": 306,
+   "col": 0,
+   "message": "'SCFCert.error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+   "severity": "info",
+   "line": 307,
+   "col": 0,
+   "message": "'SCFCert.verified_solve' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+  }
+ ]
+}
+EXIT 0
+2026-11-30T23:40:20-06:00

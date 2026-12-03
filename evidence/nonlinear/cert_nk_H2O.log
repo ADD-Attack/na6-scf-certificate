@@ -1,0 +1,29 @@
+{"case": "H2O", "n": 7, "nocc": 5, "m": 40, "grid": 19742, "float_stage": {"normA_inf": 61.074976980520596, "gap": 0.3755401166155433, "newton": 7.105427357601002e-15}, "Y0": 5.2813024316868836e-12, "G_rad_max": 6.013643547769758e-13, "G_mid_max": 7.105427357601002e-15}
+{"Z0_point": 1.5842819948703243e-10}
+{"r": 5.545367554149771e-12, "Y0": 5.2813024316868836e-12, "Z": 1.1374390993503934e-06, "lhs_upper": 5.281308739204762e-12, "verdict": "CERT", "rho_min_lo": 1.0150468275270563e-10, "rho_min_rel": 0.9999999996816477, "jac_rad_max": 1.1358641481971998e-08, "sec": 10.3}
+{"r": 1.0562604865047183e-11, "Y0": 5.2813024316868836e-12, "Z": 2.166407494453496e-06, "lhs_upper": 5.281325314593226e-12, "verdict": "CERT", "rho_min_lo": 1.0150468274468533e-10, "rho_min_rel": 0.9999999993936295, "jac_rad_max": 2.1632757045572366e-08, "sec": 13.7}
+{"r": 5.281302432523591e-11, "Y0": 5.2813024316868836e-12, "Z": 1.0831405143587637e-05, "lhs_upper": 5.281874470950211e-12, "verdict": "CERT", "rho_min_lo": 1.01504682677146e-10, "rho_min_rel": 0.9999999969682145, "jac_rad_max": 1.0815162220695067e-07, "sec": 18.1}
+{"r_cert": 5.545367554149771e-12, "lam_disjoint": true, "mu": 0.12218389557838921, "kappa": 19.56616755619614, "shift_ok": true, "gersh_lo": 0.18777004951453796, "orth_defect": 3.96940660798071e-15, "aufbau": true, "gap_lower_bound": 0.3755401078167642, "gap_float": 0.3755401166155433, "|Pd-P*|_F": [1.226205104715213e-07, 1.2278262795652444e-07], "|Pst-P*|_F": [4.765472025438636e-09, 4.982136468674078e-09], "subspace_bound_|P*-Phat|_F": 1.3122734750784828e-10, "measured |Pd-Pst|_F (float)": 1.2021854088231298e-07, "measured_inside_cert_enclosure_of_|Pd-P*|": false, "float_only_arm": {"r_float_only": 8.724912042760783e-15, "rigorous_verdict": "REJECT", "Y0": 5.2813024316868836e-12, "lhs_upper": 5.281302431703878e-12}, "final": "CERT", "sec": 22.2}
+	Command being timed: "python3 -u cert_nk_case.py"
+	User time (seconds): 18.45
+	System time (seconds): 1.02
+	Percent of CPU this job got: 86%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:22.49
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 128376
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 29
+	Minor (reclaiming a frame) page faults: 205935
+	Voluntary context switches: 226
+	Involuntary context switches: 2993
+	Swaps: 0
+	File system inputs: 17784
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

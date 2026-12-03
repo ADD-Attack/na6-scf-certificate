@@ -1,0 +1,12 @@
+| case | model | verdict | r | Y0 | Z | enc of |Pd-P*|_F | meas |Pd-Pst|_F | inside | ref |Pst-P*|_F | phase-1 meas | phase-1 contraction bound | phase-1 solve bound |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| H2O | v3 | CERT | 5.5454e-12 | 5.281e-12 | 1.137e-06 | [1.226205e-07, 1.227826e-07] | 1.202185e-07 | False | [4.765e-09, 4.982e-09] | 1.226812e-07 | not compared (phase-1 meas differs by +2.0e-02 rel) | not compared (phase-1 meas differs by +2.0e-02 rel) |
+| N2_2p2A | v3 | NO CERTIFICATE (Z at the float point = 730 >= 1, so no radius can pass; float occupied-level gap 8.60e-16, cond 5.88e+15; radii tried 0) | nan | nan | nan | - | - | - | - | 2.354483e-06 | - | - |
+| H4-square | v2=v3 | CERT-box-only (a zero is in the box, but the aufbau check fails: not certified as the SCF fixed point; enclosures below are for that zero) | 7.6270e-13 | 7.264e-13 | 1.415e-08 | [3.249306e-03, 3.249306e-03] | 2.828425e+00 | False | [2.828e+00, 2.828e+00] | 2.828426e+00 | not compared (phase-1 meas differs by +2.2e-07 rel) | not compared (phase-1 meas differs by +2.2e-07 rel) |
+| H2_2p5A | v2=v3 | CERT | 1.1914e-13 | 1.135e-13 | 8.468e-10 | [4.151192e-07, 4.151209e-07] | 4.151223e-07 | False | [1.519e-12, 3.164e-12] | 4.151223e-07 | 5.4612e-07 PROVED VALID | 4.151224e-07 PROVED VALID (linear-model miss in [1.47e-12, 3.15e-12]) |
+| H14-chain | v2=v3 | CERT | 1.2264e-10 | 1.168e-10 | 5.223e-04 | [7.070074e-07, 7.167201e-07] | 7.132796e-07 | True | [4.737e-08, 5.708e-08] | 7.132796e-07 | 1.9350e-06 PROVED VALID | 7.118665e-07 UNDECIDED (linear-model miss in [0.00e+00, 4.86e-09]) |
+| Li8-ring | v3 | NOT RUN: heavy-run job 1201023616-4c99 cancelled while queued, 02:49 (WORKLOG) | | | | | | | | | | |
+| Na6-ring | v3 | NOT RUN: heavy-run job 1201023616-4c99 cancelled while queued, 02:49 (WORKLOG) | | | | | | | | | | |
+| Na6-ring | v2 (neg. weights dropped) | NOT FINISHED (heavy-run job 1201000315-f2b2 stopped by me at 03:05:23 during radius 2 of 3 (WORKLOG); the radii not finished are NOT RUN; radii finished so far: 1: REJECT) | | | | | | | | | | |
+
+rows 8: CERT 3, CERT-box-only 1, NO CERTIFICATE 1, not run/not finished 3

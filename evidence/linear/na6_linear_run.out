@@ -1,0 +1,28 @@
+2026-11-30T23:20:26-06:00 START q2_save Na6
+Na6-ring(metal) dim 1485 q* 1.2234477902799066 rho* 0.8055903214105822 conv True err 3.0601756965822947e-07 enorm 3.0601756965822947e-07 cert REFUSE cert2 1.1251448194728528e-05 [2693s]
+	Command being timed: "/home/openclaw/.openclaw/workspace-einstein/.venv-qc/bin/python q2_save.py ../data/scf/q2_rows.jsonl Na6-ring(metal)"
+	User time (seconds): 7558.06
+	System time (seconds): 915.55
+	Percent of CPU this job got: 314%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 44:57.14
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 299584
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 17715
+	Minor (reclaiming a frame) page faults: 22197097
+	Voluntary context switches: 244055
+	Involuntary context switches: 6574955
+	Swaps: 0
+	File system inputs: 703904
+	File system outputs: 40472
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+2026-12-01T00:05:23-06:00 END q2_save rc=0
+2026-12-01T00:06:45-06:00 END cert rc=0
+{"case": "Na6-ring", "dim": 1485, "a": 0.802, "rho": 0.8025994032784374, "true": 3.0601756965822947e-07, "diis_conv": true, "contraction": {"ok": true, "gersh_lo": 0.6762419581027569, "orth": 1.3238267832615294e-10, "lmin_X": 1.1106174694693582, "rX": 5.367714025635513e-07, "bound": 2.8669237945810288e-06, "qv": 0.822339462950594, "qt": 0.8223394629505937, "FAIL": false, "ratio": 9.36849409588771}, "solve": {"ok": true, "beta": 7.179870131320548e-11, "bound": 2.938976300228379e-07, "lower": 2.9389763001988466e-07, "xnorm": 2.938976300214098e-07, "zinf": 5.916030372505946e-19, "FAIL": true, "ratio": 0.9603946281616199}}

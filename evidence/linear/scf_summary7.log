@@ -1,0 +1,15 @@
+2026-12-01T02:39:26-06:00
+56882c90841d647148c7b7106e8ec55e79b1180014b240ac9366fef493efcb42  scf_summary7.py
+| case | DIIS conv | true err | before: 2-norm cert | before: inverse cert (ratio) | same-data check: q* npz/q2.json, sigma_min npz/q2.json | after: weighted contraction qt / bound (ratio) | after: verified solve (bound/true - 1) | ref unc est | grade | final before -> after | final strict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| H2O | True | 1.227e-07 | CERT(local) 3.10e-06 | 4.04e-07 (3.29x) | 0.994044/0.994044, 0.610397/0.610397 | 0.4699 / 4.409e-07 (3.59x) | 1.226812e-07 (+1.9e-07) | 1.9e-13 | contr pass, solve pass | CERTIFY -> CERTIFY(lin) | CERTIFY(lin) |
+| N2_2p2A | True | 2.354e-06 | REFUSE | 2.29e-04 (97.29x) | 1.314866/1.314866, 0.662962/0.662962 | 0.9706 / 2.039e-04 (86.58x) | 2.354493e-06 (+4.4e-06) | 1.7e-09 | contr pass, solve pass | REFUSE -> CERTIFY(lin) | CERTIFY(lin) |
+| H4-square | False | 2.828e+00 | REFUSE | REFUSE | 1.060710/1.060710, 0.732189/(not stored) | REFUSE (DIIS unconverged) | REFUSE (DIIS unconverged) | 4.8e+00 | contr REFUSE, solve REFUSE | REFUSE -> REFUSE | REFUSE |
+| H2_2p5A | True | 4.151e-07 | REFUSE | 6.79e-07 (1.64x) | 1.028733/1.028733, 0.662421/0.662421 | 0.8740 / 5.461e-07 (1.32x) | 4.151224e-07 (+3.4e-08) | 7.9e-15 | contr pass, solve pass | REFUSE -> REFUSE | REFUSE |
+| H14-chain | True | 7.133e-07 | REFUSE | 4.29e-06 (6.01x) | 1.021541/1.021541, 0.390444/0.390444 | 0.5801 / 1.935e-06 (2.71x) | 7.118665e-07 (-2.0e-03) | 2.6e-07 | contr pass, solve FAIL | REFUSE -> CERTIFY(lin) | REFUSE |
+| Li8-ring | False | 1.212e+00 | REFUSE | REFUSE | 1.123644/1.123644, 0.236335/(not stored) | REFUSE (DIIS unconverged) | REFUSE (DIIS unconverged) | 8.8e+00 | contr REFUSE, solve REFUSE | REFUSE -> REFUSE | REFUSE |
+| Na6-ring | True | 3.060e-07 | REFUSE | 1.10e-05 (36.02x) | 1.223448/1.223448, 0.179977/0.179977 | 0.8223 / 2.867e-06 (9.37x) | 2.938976e-07 (-4.0e-02) | 1.3e-06 | contr pass, solve FAIL | REFUSE -> REFUSE | REFUSE |
+
+norm-certificate refusals before 6/7 -> contraction-certificate refusals after 2/7; final REFUSE 6 -> 4 (strict, solve FAIL also refuses: 6 -> 5, recommended); contraction FAILs 0; verified-solve FAILs 2 (H14-chain, Na6-ring); final before = frozen q2.json 'final' (frozen rule, q2_hard.py:89: REFUSE iff 2-norm cert REFUSE or two rest states; the inverse cert is not accepted by it)
+rc=0
+2026-12-01T02:55:52-06:00

@@ -1,0 +1,7 @@
+{"case": "H2O(control)", "G": 21952, "n_neg": 324, "n_zero": 28, "neg_sum": -227.55072128161717}
+{"case": "N2@2.2A(near-degenerate)", "G": 21984, "n_neg": 588, "n_zero": 24, "neg_sum": -859.72115701171}
+{"case": "H4-square(degenerate)", "G": 21488, "n_neg": 0, "n_zero": 20, "neg_sum": 0.0}
+{"case": "H2@2.5A(bond-break)", "G": 10744, "n_neg": 0, "n_zero": 12, "neg_sum": 0.0}
+{"case": "H14-chain(sloshing)", "G": 75208, "n_neg": 0, "n_zero": 364, "neg_sum": 0.0}
+{"case": "Li8-ring(metal)", "G": 86784, "n_neg": 2056, "n_zero": 104, "neg_sum": -8827.617293632477}
+{"case": "Na6-ring(metal)", "G": 67888, "n_neg": 1872, "n_zero": 180, "neg_sum": -4588.089652006753}

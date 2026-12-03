@@ -1,0 +1,38 @@
+{
+ "case": "Na6-ring(metal)",
+ "ref_fixres": 1.1315231156271191e-07,
+ "nao": 54,
+ "ref_converged": false,
+ "gap_Eh": 0.036319834070158735,
+ "lam_max": 0.0030272896760839673,
+ "lam_min": -8.076323680688471,
+ "cls": "mirror",
+ "damp_best": 0.99,
+ "q_best": 1.2234477899677934,
+ "rho_best": 0.8055903214868364,
+ "plain": {
+  "iters": 200,
+  "final_step": 19.240266023719467,
+  "converged": false,
+  "mean_cos_tail": -1.0,
+  "pattern": "mirror-oscillation"
+ },
+ "diis_conv": true,
+ "diis_true_err": 3.02692070587436e-07,
+ "cert": {
+  "verdict": "REFUSE",
+  "reason": "lambda_max=0.003>=1: no damping contracts",
+  "bound": null
+ },
+ "cert2": {
+  "verdict": "CERT(local-inverse)",
+  "bound": 1.1021561295914162e-05,
+  "FAIL": false,
+  "sigma_min": 0.17997740013977398
+ },
+ "uks_spin_gap": 1.6917101565143082,
+ "uks_dE": -0.0007242902429425158,
+ "two_rest_states": true,
+ "final": "REFUSE",
+ "sec": 847.4902131557465
+}

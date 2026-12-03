@@ -1,0 +1,12 @@
+SCFCert.abs_quad_le axioms: ['propext', 'Classical.choice', 'Quot.sound']
+SCFCert.gersh_quad axioms: ['propext', 'Classical.choice', 'Quot.sound']
+SCFCert.orth_bounds axioms: ['propext', 'Classical.choice', 'Quot.sound']
+SCFCert.orth_surj axioms: ['propext', 'Classical.choice', 'Quot.sound']
+SCFCert.lmin_bound axioms: ['propext', 'Classical.choice', 'Quot.sound']
+SCFCert.contraction axioms: ['propext', 'Classical.choice', 'Quot.sound']
+SCFCert.cs_psd axioms: ['propext', 'Classical.choice', 'Quot.sound']
+SCFCert.tri_psd axioms: ['propext', 'Classical.choice', 'Quot.sound']
+SCFCert.error_bound axioms: ['propext', 'Classical.choice', 'Quot.sound']
+SCFCert.verified_solve axioms: ['propext', 'Classical.choice', 'Quot.sound']
+VERDICT PASS | 10 theorems, std-3 axioms only, no sorry, no error
+EXIT 0

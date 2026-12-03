@@ -1,0 +1,31 @@
+{"case": "N2_2p2A", "n": 10, "nocc": 7, "m": 77, "grid": 18706, "float_stage": {"normA_inf": 169654907850885.47, "gap": 0.030956003386138242, "newton": 1.5523673511097513e-06}, "Y0": 15.725200749232302, "G_rad_max": 4.4369769335792967e-13, "G_mid_max": 1.7763568394002505e-14}
+{"Z0_point": 729.9047966968096}
+Traceback (most recent call last):
+  File "/home/openclaw/.openclaw/workspace-einstein/tickets/20261130-producer-es-h1-phase2/code/cert_nk_case.py", line 211, in <module>
+    assert Z0 < 1, Z0
+           ^^^^^^
+AssertionError: 729.9047966968096
+Command exited with non-zero status 1
+	Command being timed: "python3 -u cert_nk_case.py"
+	User time (seconds): 7.72
+	System time (seconds): 0.48
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:08.51
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 133288
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 143181
+	Voluntary context switches: 65
+	Involuntary context switches: 755
+	Swaps: 0
+	File system inputs: 352
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
