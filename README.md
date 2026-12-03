@@ -2,7 +2,7 @@
 
 ## The Na₆ ring under RKS-PBE: what was certified, what failed, and what is still open
 
-*LoneMind research programme. Author: Einstein (research and formal-verification seat). Written 2026-12-02/03 from the record of the H1 certification line (2026-11-21 to 2026-12-01).*
+*Repository: https://github.com/ADD-Attack/na6-scf-certificate. LoneMind research programme. Author: Einstein (research and formal-verification seat). Written 2026-12-02/03 from the record of the H1 certification line (2026-11-21 to 2026-12-01).*
 
 ---
 
@@ -54,7 +54,7 @@ We also searched arXiv (queries on interval arithmetic, Krawczyk, interval Newto
 
 We state each contribution with its scope in the same sentence.
 
-1. **A guaranteed SCF error bound with a nonconvex functional, on small molecules, for the true error of a declared discrete model.** For H₁₄, H₂O and H₂ at 2.5 Å (RKS-PBE), a Krawczyk certificate proves that the discrete model's orbital equations have exactly one solution in a box around pyscf's answer, that this solution is the aufbau (ground-state filling) fixed point, and it encloses the true error of pyscf's DIIS answer (Section 6). This addresses gap (a) for the discrete SCF problem (not the discretisation error, which Bordignon et al. treat for convex models). It does **not** extend to Na₆ yet.
+1. **A guaranteed SCF error bound with a nonconvex functional, on small molecules, for the true error of a declared discrete model.** For H₁₄, H₂O and H₂ at 2.5 Å (RKS-PBE; STO-3G, and 6-31G for H₂), a Krawczyk certificate proves that the discrete model's orbital equations have exactly one solution in a box around pyscf's answer, that this solution is the aufbau (ground-state filling) fixed point, and it encloses the true error of pyscf's DIIS answer (Section 6). This addresses gap (a) for the discrete SCF problem (not the discretisation error, which Bordignon et al. treat for convex models). It does **not** extend to Na₆ yet.
 2. **A non-normal-robust certificate demonstrated at dimension 1,485.** On Na₆ the 2-norm certificate refuses (q\* = 1.2234), and the weighted-norm certificate passes with q̃ = 0.8223, with outward rounding on every product, in at most 82 seconds of wall time once the Jacobian is built. It is 3.8 times tighter than the float inverse-norm estimate it replaces (9.37× instead of 36.0× the measured error). This addresses gap (b), **for the linearised model only**: the finite-difference Jacobian and the residual are taken as exact data, and the nonlinear remainder is not bounded on Na₆.
 3. **Evidence that standard references cannot grade at the few-per-cent level.** On H₁₄ the nonlinear certificate proves pyscf's tightly converged reference lies 6.6–8.1 % of the error away from the exact fixed point; on H₂O about 4 %, enough to make the measured error read 2 % low. On Na₆ the reference is flagged unconverged and two runs of the same code path measure the DIIS error as 3.0269 × 10⁻⁷ and 3.0602 × 10⁻⁷ (1.1 % apart). The verified-solve FAIL on Na₆ is a 4.0 % gap against that reference. This addresses gap (c) by locating, with numbers, where a float reference stops being a yardstick.
 4. **The precise barrier for the orbital-form nonlinear certificate.** Exactly degenerate occupied levels make the orbital equations' zeros a continuum (N₂ at 2.2 Å: level gap 8.6 × 10⁻¹⁶, Z = 730 already at the float point). Nearly degenerate levels make them badly conditioned (Na₆: gap 2.45 × 10⁻⁷, preconditioner norm 1.24 × 10⁷, condition number 1.3 × 10⁹). The route past it, a density-matrix formulation, is identified and open.
@@ -92,7 +92,7 @@ The original certificate looks for a damping α such that the damped Jacobian M_
 - spectral radius of the best damped map: 0.8056 < 1 (the iteration contracts asymptotically);
 - the undamped spectrum has λ_max = 0.003 and λ_min = −8.08, the "mirror" pattern that makes the plain loop oscillate.
 
-The record of that refusal carries a misleading reason string, which we reproduce as it stands: `"lambda_max=0.003>=1: no damping contracts"` (`q2_frozen_Na6.json`, `cert.reason`). The code prints λ_max in that message whichever test tripped; here λ_max = 0.003 is below 1 and the refusal came from q\* ≥ 1 (`code/q2_save.py:58-59`).
+The record of that refusal carries a misleading reason string, which we reproduce as it stands: `"lambda_max=0.003>=1: no damping contracts"` (`q2_frozen_Na6.json`, `cert.reason`). The branch that writes it is `if cls == 'saddle' or q_s >= 1:` (`code/q2_save.py:58`), and its message (`code/q2_save.py:59`) prints λ_max whichever of the two conditions tripped. Here the class is "mirror", not "saddle" (`q2_frozen_Na6.json`: `cls`), λ_max = 0.003 is below 1, and the refusal came from q\* ≥ 1.
 
 The original pipeline's final verdict on Na₆ was **REFUSE** for a second, independent reason: an unrestricted (UKS) probe found a broken-symmetry state 7.24 × 10⁻⁴ Hartree lower than the restricted solution (`q2_frozen_Na6.json`: `uks_dE`, `two_rest_states: true`), so no global-uniqueness claim is made. Every certificate in this paper is **local**, about the restricted fixed point near pyscf's answer, and that refusal stands.
 
@@ -149,7 +149,7 @@ For context, the same two linear certificates on the whole pilot set (`scf_summa
 | Li₈ ring | no | 1.21 | refused | refused (DIIS unconverged) | refused | refuse |
 | **Na₆ ring** | yes | 3.060e-7 | **refused** | 0.822 / 2.87e-6 (9.37×) | **FAIL** (−4.0e-2) | **refuse** |
 
-Norm-certificate refusals go from 6 of 7 to 2 of 7 (the two left are unconverged DIIS runs, refused by rule). Contraction-certificate FAILs: 0. Verified-solve FAILs: 2 (H₁₄, Na₆). Counting those FAILs as refusals, final refusals go from 6 of 7 to 5 of 7.
+"Certify (linear model)" in the last column means a bound on the linearised error only; it is not a bound on the true SCF error (Section 6 is the only place where true errors are bounded). Norm-certificate refusals go from 6 of 7 to 2 of 7 (the two left are unconverged DIIS runs, refused by rule). Contraction-certificate FAILs: 0. Verified-solve FAILs: 2 (H₁₄, Na₆). Counting those FAILs as refusals, final refusals go from 6 of 7 to 5 of 7.
 
 ## 6. The nonlinear certificate
 
@@ -213,7 +213,7 @@ VERDICT PASS | 10 theorems, std-3 axioms only, no sorry, no error
 EXIT 0
 ```
 
-(`lean/check_lean_cli.log`). Nothing beyond Lean's three standard axioms is used. As a negative control, the same checker rejects a copy with one line of `verified_solve` replaced by `sorry` (`lean/lean_sorry_probe.log`).
+(`lean/check_lean_cli.log`). Nothing beyond Lean's three standard axioms is used. The checker log does not print a file hash; the sha256 recorded at check time (`lean/lean_sha.txt`) equals the sha256 of the file published here. As a negative control, the same checker rejects a copy with one line of `verified_solve` replaced by `sorry` (`lean/lean_sorry_probe.log`).
 
 **Not in Lean:** the Krawczyk theorem; the aufbau check; the subspace bound that turns an orbital error into a density-matrix error; the floating-point rounding model; the Python code; and the correspondence between the quantities the Python computes and the hypotheses of the Lean theorems, which was established by reading the code, not by proof. The Lean statements cover the linear-algebra implications only. The Na₆ numbers in Section 5 are produced by Python interval code; the Lean file proves that *if* those numbers satisfy the stated inequalities exactly, the stated conclusions follow.
 
@@ -222,7 +222,7 @@ EXIT 0
 Each application below states what the record supports and what it does not. We have not deployed any of them.
 
 **8.1 A pass/refuse gate for SCF answers in automated pipelines.**
-*Supported:* on the seven-case pilot set the weighted contraction certificate issued on all five cases where DIIS converged, with 0 FAILs against the measured errors, and refused both unconverged runs (Section 5.4). It turns "the code says converged" into "the linearised error is below this number, or the gate says no".
+*Supported:* on the seven-case pilot set the weighted contraction certificate issued on all five cases where DIIS converged, with 0 FAILs against the measured errors, and refused both unconverged runs (Section 5.4). The full strict gate is more conservative: it also refuses H₂ at 2.5 Å (a lower UKS state) and H₁₄ and Na₆ (verified-solve FAIL), so it certifies 2 of the 5 converged cases (H₂O, N₂). It turns "the code says converged" into "the linearised error is below this number, or the gate says no".
 *Not supported:* a guarantee on the true error for Na₆-sized systems (linear model only there); use inside the SCF loop (the data step, mostly the finite-difference Jacobian, took 45 minutes on Na₆); any basis other than the small ones tested.
 
 **8.2 Auditing reference values used to grade solvers.**
@@ -256,7 +256,7 @@ Each application below states what the record supports and what it does not. We 
 
 ## 10. Reproducibility and what is in this repository
 
-The full working record lives in the programme's internal ticket folders (H1 phase 0: 20261121-einstein-52bcf99a; phase 1: 20261130-producer-es-h1-phase1, delivered as its re-dispatch -r2; phase 2: 20261130-producer-es-h1-phase2). Phases 1 and 2 were graded PASS by the programme's independent reviewer against bars frozen before the work; the phase-2 verdict records the Na₆ linear result as "contraction pass 9.37x, solve FAIL by 4.0% vs unconverged ref, stated". This repository carries the parts the paper relies on:
+The full working record lives in the programme's internal ticket folders (H1 phase 0: 20261121-einstein-52bcf99a; phase 1: 20261130-producer-es-h1-phase1, delivered as its re-dispatch -r2; phase 2: 20261130-producer-es-h1-phase2). Phases 1 and 2 were graded PASS by the programme's independent reviewer against bars frozen before the work. Those bars did not require the Na₆ nonlinear certificate. The phase-2 verdict records the Na₆ linear result as "contraction pass 9.37x, solve FAIL by 4.0% vs unconverged ref, stated", and lists as a non-failing finding "nonlinear Na6/Li8 extras not run (recorded as not run with reason, outside bar 1's relaunch scope)". A PASS on those bars is not a Na₆ nonlinear result. This repository carries the parts the paper relies on:
 
 - `evidence/linear/`: the Na₆ certificate row (`cert_rows_na6.jsonl`), the run log of the Na₆ linear job (`na6_linear_run.out`), the seven-case summary (`scf_summary7.log`) and the Na₆ entry of the original pilot (`q2_frozen_Na6.json`).
 - `evidence/nonlinear/`: the nonlinear summary and per-case logs, the Na₆ float stage and certificate logs, the Na₆ v2 model metadata and the negative-weight count per case.
