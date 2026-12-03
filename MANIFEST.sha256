@@ -1,4 +1,4 @@
-d02de3b8fd657fcf1eccd1e2848142f73077265c7b097e882902ba6d53c0e249  ./README.md
+379de98b6a2cf53b8b39bf78fdd18bd7677550263cb0ea77cfaa52baf45b5033  ./README.md
 0be842be38c1e4a9851bf159147b5d53310288961e86612244b0fff7381fa9ba  ./code/cert_nk_case.py
 6aaf5181629b929afa65142fde8750d43d3fdba1edf6e34842e86ffbd28b9e38  ./code/cert_scf.py
 b9d2520d2ede95a4a294f2edc459b2555005d962a511a8c83e7df4d88e1cdc2b  ./code/ivpbe.py
@@ -7,8 +7,8 @@ b9d2520d2ede95a4a294f2edc459b2555005d962a511a8c83e7df4d88e1cdc2b  ./code/ivpbe.p
 2e36f2499438da593074b540cebfd3936dbeb0ac0353b970b3e59faaeb98a071  ./code/nk_summary.py
 f44b03f350f3c47abfc6c59df238b918641a2c73c3b441429201b01a145ee58a  ./code/q2_save.py
 a80f7ce708fb4ea844cb94fcb19a13a5382ec47f358b2bdf2246e084d5d14f59  ./code/scf_model.py
-f1731fdc25ada772897534552df40f04eaebd4735b16378dd095a624823e15b4  ./evidence/derived/derive.out
-2aa6e5cab37de180c7d11717091cf2d1c0c0e09aff6ea1c4491cc7bdac43af9b  ./evidence/derived/derive.py
+ab93e024e31b39879d73ce70d50b5376b80c890b729453a9a689ec81d22f3315  ./evidence/derived/derive.out
+5cb453f4c8d291df2b4dad47608a49db3356817dc1ab7102d25aecf56d541d1e  ./evidence/derived/derive.py
 dc39ab2efb1534d7655ffc5fd361a4611a72dd4c4d2c89e44263c0f4a9c546df  ./evidence/linear/cert_rows_6cases_phase1.jsonl
 c94ecd11052bbc8c2333f30ddc8608e9beedab7dfdefa31a77fcc8121a19500a  ./evidence/linear/cert_rows_na6.jsonl
 1515f012a0041af5db11a307616b748a85ed3dfa5db1988abf6c6dcdbcfb93d5  ./evidence/linear/na6_linear_run.out
@@ -26,6 +26,8 @@ e5a301ea9fdab7fc31e5649d04f4411aba136dde947dbf987907ba7d4e3a142c  ./evidence/non
 b9be043138e78b6df6c0e9eb880b1d50c5379de372b236afd943f2997ac3788a  ./evidence/nonlinear/nk_float_Na6-ring.json
 bf2b0123c7d56560b65d8938cf0a8ec5668c527b0df08695b1b7e283d34d1641  ./evidence/nonlinear/nk_float_Na6.log
 ff9bec0f21bf2a2436174ef8d551da6be11430aa188add7270d812b626c0e7fe  ./evidence/nonlinear/nk_summary.log
+f6f12e47da03207f62c2c07a60d5e9d88dc9d939cce7ca31c33a151f3e4b33e1  ./evidence/search/search_log.sh
+281f652ef07725d30342b058dff8861d0fda35012c952f138bee1d332ac155d0  ./evidence/search/search_log.txt
 5b2eeed08c15dad971a70b41e6e1ea1a1161bef84e1057c221cebf4777152e7c  ./lean/SCFCore.lean
 64c0b20ac4edb39425c2168d8288f61a3822196e711a1df20b19457c8b07ef64  ./lean/check_lean.log
 38faafc690ace632b80f453e576c53e6e3e02c7a4471168b1cd699abc92fe273  ./lean/check_lean_cli.log

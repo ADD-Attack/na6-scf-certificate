@@ -1,0 +1,74 @@
+run at 2026-12-02T23:28:27-06:00
+== arXiv: interval+arithmetic+Kohn-Sham
+   hits: 0
+== arXiv: guaranteed+error+bounds+Kohn-Sham
+   2603.05303 Why Projection-Based DMRG-in-DFT Cannot Be Exact, Even with the Exact Exchange-Correlation Functional
+   2409.11769 Fully  guaranteed  and computable  error   bounds  on the energy for periodic  Kohn - Sham  equations with convex densit
+   2004.13549 A posteriori  error  estimation for the non-self-consistent  Kohn - Sham  equations
+   hits: 3
+== arXiv: practical+error+bounds+plane-wave+electronic+structure
+   2111.01470 Practical   error   bounds  for properties in  plane - wave   electronic   structure  calculations
+   1212.3043 Theoretical Treatments of the  Bound -Free Contribution and Experimental Best  Practice  in X-ray Thomson Scattering fro
+   hits: 2
+== arXiv: computer-assisted+proof+density+functional
+   2612.01679 Body-centred cubic and face-centred cubic lattices as minimizers of the three-dimensional Epstein zeta  function
+   2611.32370 AI- assisted  formal  proofs  for static and time-dependent  density   functional  theory on lattices
+   2609.03518 Orbital-Free DFT- Assisted  Machine-Learned Molecular Dynamics for Electric-Field-Driven Ionic Transport
+   2506.14586 Quantum- assisted  tracer dispersion in turbulent shear flow
+   2302.03757 Sum-of-squares bounds on correlation  functions  in a minimal model of turbulence
+   hits: 5
+== arXiv: a+posteriori+error+self-consistent+field+Kohn-Sham
+   hits: 0
+== arXiv: Krawczyk+electronic+structure
+   2312.13698 Generation of femtosecond spin-polarized current pulses at Fe/MgO interface by quasi-static voltage
+   0912.3102 Electronic  and hole spectra of layered systems of cylindrical rod arrays: solar cell application
+   0908.4216 Electronic  and hole minibands in quantum wire arrays of different crystallographic  structure
+   hits: 3
+== arXiv: interval+Newton+Hartree-Fock
+   hits: 0
+== arXiv: verified+numerical+computation+Hartree-Fock
+   1311.4929 Relativistic mean field plus exact pairing approach to open shell nuclei
+   hits: 1
+== arXiv: rigorous+enclosure+self-consistent+field
+   hits: 0
+== arXiv: formal+verification+Lean+quantum+chemistry
+   hits: 0
+== arXiv: interval+arithmetic+quantum+chemistry
+   2510.06316 Quantum  matrix  arithmetics  with Hamiltonian evolution
+   hits: 1
+== arXiv: certified+SCF+convergence+density+matrix
+   hits: 0
+== GitHub repos: interval arithmetic kohn-sham
+   (end)
+== GitHub repos: verified self-consistent field
+   (end)
+== GitHub repos: krawczyk hartree-fock
+   (end)
+== GitHub repos: rigorous error bound SCF
+   (end)
+== GitHub repos: interval arithmetic DFT certificate
+   (end)
+== GitHub repos: verified numerics quantum chemistry
+   (end)
+== GitHub repos: interval kohn-sham
+   (end)
+== GitHub repos: certified DFT
+   (end)
+== GitHub repos: a posteriori kohn-sham
+   (end)
+== GitHub repos: verified hartree-fock
+   (end)
+== GitHub repos: interval newton molecule
+   (end)
+== GitHub repos: DFTK
+   JuliaMolSim/DFTK.jl | Density-functional toolkit
+   mfherbst/juliacon_dft_workshop | A mathematical look on density-functional theory and DFTK
+   TRIQS/dftkit | Toolkit connecting TRIQS to DFT codes
+   mfherbst/aachen_introduction_dftk | A short lecture introducing plane-wave DFT methods and DFTK
+   mfherbst/dftk-workshop-material | 
+   DigiForensics/DFTK | Evidence-preserving digital forensics primitives and composable workflows for analysts, au
+   epfl-matmat/AiidaDFTK.jl | Julia-side implementation of the Aiida plugin of DFTK
+   aiidaplugins/aiida-dftk | AiiDA plugin for DFTK
+   niklasschmitz/DifferentiableDFTK | Automatic differentiation for density functional theory in Julia.
+   mfherbst/demo-molssi-workshop-dftk | 
+   (end)

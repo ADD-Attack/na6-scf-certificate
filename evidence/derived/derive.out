@@ -1,5 +1,6 @@
 Na6 linear: contraction bound/measured = 9.3685; solve upper/measured = 0.9604 (3.96 % below)
-Na6 float inverse cert: frozen 36.41x of frozen measured; tightening factor vs contraction ratio 3.89
+Na6 float inverse cert (frozen bound 1.1022e-05): 36.02x the measured error of the run reported (3.0602e-07), 36.41x the earlier run's (3.0269e-07)
+Na6 tightening, both against the same measured error 3.0602e-07: 36.02x / 9.37x = 3.84
 Na6 measured error, two runs: 3.026921e-07 vs 3.060176e-07, rel diff 1.10 %
 Na6 reference residual / measured error = 0.370
 Na6 linear dim 54*55/2 = 1485; nonlinear unknowns 54*33+33 = 1815

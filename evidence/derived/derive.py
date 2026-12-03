@@ -15,7 +15,8 @@ row = jl('linear/cert_rows_na6.jsonl')[0]
 q2 = json.load(open(os.path.join(E, 'linear/q2_frozen_Na6.json')))
 t = row['true']; cb = row['contraction']['bound']; sb = row['solve']['bound']
 print(f"Na6 linear: contraction bound/measured = {cb/t:.4f}; solve upper/measured = {sb/t:.4f} ({(1-sb/t)*100:.2f} % below)")
-print(f"Na6 float inverse cert: frozen {q2['cert2']['bound']/q2['diis_true_err']:.2f}x of frozen measured; tightening factor vs contraction ratio {q2['cert2']['bound']/q2['diis_true_err']/(cb/t):.2f}")
+print(f"Na6 float inverse cert (frozen bound {q2['cert2']['bound']:.4e}): {q2['cert2']['bound']/t:.2f}x the measured error of the run reported ({t:.4e}), {q2['cert2']['bound']/q2['diis_true_err']:.2f}x the earlier run's ({q2['diis_true_err']:.4e})")
+print(f"Na6 tightening, both against the same measured error {t:.4e}: {q2['cert2']['bound']/t:.2f}x / {cb/t:.2f}x = {q2['cert2']['bound']/cb:.2f}")
 print(f"Na6 measured error, two runs: {q2['diis_true_err']:.6e} vs {t:.6e}, rel diff {(t-q2['diis_true_err'])/q2['diis_true_err']*100:.2f} %")
 print(f"Na6 reference residual / measured error = {q2['ref_fixres']/t:.3f}")
 print(f"Na6 linear dim 54*55/2 = {54*55//2}; nonlinear unknowns 54*33+33 = {54*33+33}")
