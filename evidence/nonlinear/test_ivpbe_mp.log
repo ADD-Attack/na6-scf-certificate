@@ -1,0 +1,12 @@
+2026-12-01T02:28:29-06:00
+points 1000 sec 9.8 mp.dps 60
+exc         60-digit ref inside interval 1000/1000  max rel |mid-ref| 4.76e-16
+vrho        60-digit ref inside interval 1000/1000  max rel |mid-ref| 7.57e-16
+vsigma      60-digit ref inside interval 1000/1000  max rel |mid-ref| 4.23e-10
+v2rho2      60-digit ref inside interval 1000/1000  max rel |mid-ref| 1.52e-13
+v2rhosigma  60-digit ref inside interval 1000/1000  max rel |mid-ref| 1.07e-09
+v2sigma2    60-digit ref inside interval 1000/1000  max rel |mid-ref| 9.14e-10
+v2sigma2: libxc outside interval at 40 points; 60-digit ref inside interval at 40 of those
+TOTAL outside 0
+VERDICT PASS
+EXIT 0

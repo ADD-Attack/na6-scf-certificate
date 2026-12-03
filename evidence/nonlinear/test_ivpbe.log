@@ -1,0 +1,9 @@
+2026-12-01T02:26:43-06:00
+sec 0.06152796745300293
+exc max rel |mid-libxc| 8.51e-16  median 2.00e-16  max rel width 5.61e-14  libxc inside 1.000
+vrho max rel |mid-libxc| 1.73e-15  median 2.38e-16  max rel width 6.65e-13  libxc inside 1.000
+vsigma max rel |mid-libxc| 9.32e-10  median 2.04e-15  max rel width 5.17e-07  libxc inside 1.000
+v2rho2 max rel |mid-libxc| 6.67e-13  median 1.43e-15  max rel width 1.03e-09  libxc inside 1.000
+v2rhosigma max rel |mid-libxc| 2.40e-09  median 3.80e-15  max rel width 3.27e-06  libxc inside 1.000
+v2sigma2 max rel |mid-libxc| 1.68e-09  median 3.24e-15  max rel width 2.02e-06  libxc inside 0.960
+EXIT 0
